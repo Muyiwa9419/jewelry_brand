@@ -139,10 +139,10 @@ function removeFromCart(i) {
 function sendWhatsApp() {
   if (!cart.length) return;
   const name = document.getElementById('customer-name').value.trim() || 'A customer';
-  const total = cart.reduce((s, item) => s + parseInt(item.price.replace(/[₦,]/g, '')), 0);
+  const total = cart.reduce((s, item) => s + parseInt(item.price.replace(/[$,]/g, '')), 0);
   const date = new Date().toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const lines = cart.map((item, i) => `  ${i + 1}. ${item.name} — ${item.price}`).join('\n');
-  const msg = `🌟 *New Order — MAEVEN Fine Jewellery*\n\n👤 *Customer:* ${name}\n📅 *Date:* ${date}\n\n🛒 *Order Summary:*\n${lines}\n\n💰 *Total: ₦${total.toLocaleString()}*\n\n---\n_Sent via maeven.ng_`;
+  const msg = `🌟 *New Order — Solthejeweler*\n\n👤 *Customer:* ${name}\n📅 *Date:* ${date}\n\n🛒 *Order Summary:*\n${lines}\n\n💰 *Total: $${total.toLocaleString()}*\n\n---\n_Sent via solthejeweler.com_`;
   window.open(`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
