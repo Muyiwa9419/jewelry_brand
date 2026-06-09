@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solthejeweler</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">solthejeweler</a>
+      <ul class="nav-links">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a
+          href="#"
+          class="nav-icon"
+          id="cart-nav-btn"
+          onclick="toggleCart(event)"
+          >Cart (0)</a
+        >
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#shop" onclick="toggleMobileNav()">Shop</a>
+      <a href="#story" onclick="toggleMobileNav()">Our Story</a>
+      <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+      <a
+        href="#"
+        onclick="toggleMobileNav();toggleCart(event);"
+        style="color: var(--gold)"
+        >Cart</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">New Collection 2026</div>
+        <h1 class="hero-title">Jewels that<br />tell your <em>story</em></h1>
+        <p class="hero-sub">
+          Handcrafted fine jewellery for those who carry their history with
+          grace. Each piece forged from rare materials, designed to endure
+          generations.
+        </p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn-primary">Shop Collection →</a>
+          <a href="#story" class="btn-ghost">Our Craft</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-frame">
+          <div class="hero-jewelry-visual">
+            <img
+  src="images/heroimg.jpeg"
+  alt="Jewelry"
+  className="jewelry-img floating glow"
+/>
+          </div>
+        </div>
+        <div class="hero-overlay-text">M</div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="marquee-item">Fine Jewellery</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Handcrafted with Love</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">18k Gold</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Ethically Sourced</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Timeless Design</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Free Engraving</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Bespoke Orders Welcome</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Fine Jewellery</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Handcrafted with Love</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">18k Gold</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Ethically Sourced</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Timeless Design</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Free Engraving</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Bespoke Orders Welcome</span
+        ><span class="marquee-sep">◆</span>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <section class="section products-section" id="shop">
+      <div class="shop-header">
+        <div>
+          <div class="section-label">Shop All</div>
+          <h2 class="section-title" style="margin-bottom: 0">
+            Our finest <em>pieces</em>
+          </h2>
+        </div>
+        <div class="filters">
+          <button
+            class="filter-btn active"
+            onclick="filterProducts(this,'All')"
+          >
+            All
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Rings')">
+            Rings
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Necklaces')">
+            Necklaces
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Earrings')">
+            Earrings
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Bangles')">
+            Bangles
+          </button>
+        </div>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Skeleton loaders shown while fetching -->
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section" id="story">
+      <div class="story-visual">
+        <svg
+          viewBox="0 0 400 500"
+          width="300"
+          height="380"
+          fill="none"
+          class="floating"
+        >
+          <defs>
+            <radialGradient id="sg1" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#f5e9c8" />
+              <stop offset="100%" stop-color="#7a5a1a" />
+            </radialGradient>
+          </defs>
+          <circle
+            cx="200"
+            cy="200"
+            r="140"
+            fill="rgba(184,137,46,0.06)"
+            stroke="rgba(184,137,46,0.12)"
+            stroke-width="1"
+          />
+          <ellipse
+            cx="200"
+            cy="220"
+            rx="70"
+            ry="20"
+            fill="none"
+            stroke="url(#sg1)"
+            stroke-width="18"
+          />
+          <polygon
+            points="200,100 232,148 200,196 168,148"
+            fill="url(#sg1)"
+            filter="url(#glow)"
+          />
+          <polygon
+            points="200,100 218,126 200,136 182,126"
+            fill="rgba(255,255,255,0.25)"
+          />
+          <line
+            x1="158"
+            y1="136"
+            x2="170"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+          <line
+            x1="158"
+            y1="160"
+            x2="170"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+          <line
+            x1="242"
+            y1="136"
+            x2="230"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+          <line
+            x1="242"
+            y1="160"
+            x2="230"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+        </svg>
+      </div>
+      <div class="story-content">
+        <div class="section-label" style="margin-bottom: 24px">Our Story</div>
+        <p class="story-quote">
+          "Every jewel carries a whisper of the earth it was born from."
+        </p>
+        <p class="story-body">
+          Founded in the heart of Lagos, MAEVEN was born from a belief that fine
+          jewellery should be more than adornment — it should be a passage of
+          time, a keeper of memory, a quiet declaration of self.<br /><br />Our
+          master craftspeople spend weeks on each piece, working with ethically
+          sourced gold and hand-selected gemstones to create jewellery that will
+          outlast trends and transcend generations.
+        </p>
+        <div class="story-sig">Adaeze Maeven</div>
+        <div class="story-sig-title">Founder & Creative Director</div>
+        <div style="margin-top: 36px">
+          <a href="#shop" class="btn-ghost">Explore the Collection →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="section-label" style="margin-bottom: 20px">What They Say</div>
+      <h2 class="section-title">Words from our <em>collectors</em></h2>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "The Lumière Pendant arrived like a dream. The craftsmanship is
+            extraordinary — you can feel the weight of quality in your hands."
+          </p>
+          <div class="testi-name">Chidinma A. — Lagos</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "I wore the Eternity Band at my wedding. Every guest asked about it.
+            Three years later, it still catches the light perfectly."
+          </p>
+          <div class="testi-name">Folake B. — Abuja</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "MAEVEN understands that jewellery is personal. The bespoke service
+            was exceptional and the piece they created is heirloom-worthy."
+          </p>
+          <div class="testi-name">Ngozi O. — Port Harcourt</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div
+        class="section-label"
+        style="margin-bottom: 16px; justify-content: center"
+      >
+        Stay Connected
+      </div>
+      <h2 class="newsletter-title">Be the first to <em>discover</em></h2>
+      <p class="newsletter-sub">
+        New collections, exclusive offers, and stories from the atelier —
+        delivered to your inbox.
+      </p>
+      <div class="newsletter-form">
+        <input
+          type="email"
+          class="newsletter-input"
+          placeholder="Your email address"
+        />
+        <button class="newsletter-btn">Subscribe</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Maeven</div>
+          <p class="footer-tagline">
+            Fine jewellery handcrafted for those who carry their history with
+            grace. Lagos, Nigeria.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Shop</div>
+          <ul class="footer-links">
+            <li><a href="#shop">All Jewellery</a></li>
+            <li><a href="#shop">Rings</a></li>
+            <li><a href="#shop">Necklaces</a></li>
+            <li><a href="#shop">Earrings</a></li>
+            <li><a href="#shop">Bangles</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Information</div>
+          <ul class="footer-links">
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#">Bespoke Orders</a></li>
+            <li><a href="#">Care Guide</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="#">hello@maeven.ng</a></li>
+            <li><a href="#">+234 801 234 5678</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Book Appointment</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Maeven Fine Jewellery. All rights reserved.</span>
+        <span>Crafted in Lagos, Nigeria</span>
+      </div>
+    </footer>
+
+    <!-- CART -->
+    <div
+      class="cart-overlay"
+      id="cart-overlay"
+      onclick="closeCartOutside(event)"
+    >
+      <div class="cart-sidebar">
+        <div class="cart-header">
+          <div class="cart-title">Your Cart</div>
+          <button class="cart-close" onclick="toggleCart(event)">×</button>
+        </div>
+        <div id="cart-items">
+          <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div id="cart-footer" style="display: none">
+          <div class="cart-total">
+            <span class="cart-total-label">Total</span>
+            <span class="cart-total-val" id="cart-total-val">₦0</span>
+          </div>
+          <div style="margin: 16px 0 0">
+            <label
+              style="
+                font-size: 10px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: var(--muted);
+                display: block;
+                margin-bottom: 8px;
+              "
+              >Your Name (optional)</label
+            >
+            <input
+              id="customer-name"
+              type="text"
+              placeholder="e.g. Amaka Obi"
+              style="
+                width: 100%;
+                padding: 12px 14px;
+                background: var(--bg2);
+                border: 1px solid var(--border-s);
+                color: var(--text);
+                font-family: var(--sans);
+                font-size: 13px;
+                outline: none;
+              "
+            />
+          </div>
+          <button class="cart-checkout-btn" onclick="sendWhatsApp()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            Order via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

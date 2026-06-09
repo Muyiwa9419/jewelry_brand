@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maeven Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#b8892e; --gold-light:#d4a84a; --gold-faint:#fdf6e8;
+  --bg:#f7f4ee; --surface:#fff; --surface2:#f3ede2;
+  --ink:#1e160a; --text:#2a1f0e; --muted:#7a6a52;
+  --border:rgba(184,137,46,0.2); --border-s:rgba(184,137,46,0.4);
+  --danger:#c0392b; --danger-bg:#fdf0ef;
+  --success:#2d7a4f; --success-bg:#edf7f1;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-weight:300;min-height:100vh}
+
+/* ── LOGIN ───────────────────────────── */
+#login-screen{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:24px;
+}
+.login-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:48px 40px;width:100%;max-width:420px;
+}
+.login-logo{font-family:var(--serif);font-size:32px;letter-spacing:6px;color:var(--gold);text-align:center;margin-bottom:8px}
+.login-sub{text-align:center;font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:40px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field input{
+  width:100%;padding:13px 16px;border:1px solid var(--border-s);
+  background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;outline:none;
+  transition:border-color 0.3s;
+}
+.field input:focus{border-color:var(--gold)}
+.btn-gold{
+  width:100%;padding:15px;background:var(--gold);border:none;color:#fff;
+  font-family:var(--sans);font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.3s;margin-top:8px;
+}
+.btn-gold:hover{background:var(--gold-light)}
+#login-error{color:var(--danger);font-size:13px;text-align:center;margin-top:12px;display:none}
+
+/* ── SHELL ───────────────────────────── */
+#app{display:none;min-height:100vh}
+header{
+  background:var(--ink);padding:18px 36px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.header-logo{font-family:var(--serif);font-size:22px;letter-spacing:5px;color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:20px}
+.admin-badge{font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.4);text-transform:uppercase}
+.btn-logout{
+  padding:8px 18px;background:transparent;border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.5);font-family:var(--sans);font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;
+}
+.btn-logout:hover{border-color:var(--gold);color:var(--gold)}
+
+main{padding:40px 36px;max-width:1200px;margin:0 auto}
+
+/* ── TOP BAR ─────────────────────────── */
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.page-title{font-family:var(--serif);font-size:34px;font-weight:300;color:var(--text)}
+.page-title span{font-style:italic;color:var(--gold)}
+.btn-add{
+  display:flex;align-items:center;gap:8px;
+  padding:13px 24px;background:var(--gold);border:none;color:#fff;
+  font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.3s;
+}
+.btn-add:hover{background:var(--gold-light)}
+
+/* ── STATS ───────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);padding:20px 22px;
+}
+.stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.stat-val{font-family:var(--serif);font-size:28px;color:var(--text)}
+.stat-val.gold{color:var(--gold)}
+
+/* ── FILTERS ─────────────────────────── */
+.table-controls{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab-btn{
+  padding:9px 18px;border:1px solid var(--border);background:var(--surface);
+  font-family:var(--sans);font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all 0.3s;
+}
+.tab-btn.active,.tab-btn:hover{color:var(--gold);border-color:var(--gold);background:var(--gold-faint)}
+.search-box{
+  margin-left:auto;padding:9px 14px;border:1px solid var(--border);background:var(--surface);
+  font-family:var(--sans);font-size:13px;color:var(--text);outline:none;min-width:220px;
+}
+.search-box:focus{border-color:var(--gold)}
+
+/* ── TABLE ───────────────────────────── */
+.table-wrap{background:var(--surface);border:1px solid var(--border);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--surface2)}
+th{padding:13px 16px;text-align:left;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:500}
+tbody tr{border-top:1px solid var(--border);transition:background 0.2s}
+tbody tr:hover{background:var(--gold-faint)}
+td{padding:14px 16px;font-size:14px;vertical-align:middle}
+.td-name{font-family:var(--serif);font-size:16px;color:var(--text)}
+.td-material{font-size:12px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+.td-price{font-family:var(--serif);font-size:18px;color:var(--gold)}
+.badge{display:inline-block;padding:3px 10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:#fff}
+.badge-out{background:#e0d6c8;color:var(--muted)}
+.stock-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.stock-dot.in{background:var(--success)}
+.stock-dot.out{background:var(--danger)}
+.actions{display:flex;gap:8px}
+.btn-edit,.btn-delete,.btn-toggle{
+  padding:7px 14px;border:none;font-family:var(--sans);font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+}
+.btn-edit{background:var(--gold-faint);color:var(--gold);border:1px solid var(--border-s)}
+.btn-edit:hover{background:var(--gold);color:#fff}
+.btn-delete{background:var(--danger-bg);color:var(--danger);border:1px solid rgba(192,57,43,0.2)}
+.btn-delete:hover{background:var(--danger);color:#fff}
+.btn-toggle{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.btn-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.empty-state{text-align:center;padding:60px;color:var(--muted);font-family:var(--serif);font-size:20px;font-style:italic}
+
+/* ── MODAL ───────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(30,22,10,0.6);
+  z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--surface);width:100%;max-width:560px;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 28px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--surface);z-index:1;
+}
+.modal-title{font-family:var(--serif);font-size:24px;color:var(--text)}
+.modal-close{background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1}
+.modal-body{padding:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.form-group input,.form-group select,.form-group textarea{
+  padding:11px 14px;border:1px solid var(--border-s);background:var(--bg);
+  color:var(--text);font-family:var(--sans);font-size:14px;outline:none;
+  transition:border-color 0.3s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group select option{background:var(--surface)}
+
+.img-preview{
+  width:100%;height:160px;border:2px dashed var(--border-s);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;cursor:pointer;transition:border-color 0.3s;position:relative;overflow:hidden;
+}
+.img-preview:hover{border-color:var(--gold)}
+.img-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img-preview-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);position:relative;z-index:1}
+.img-preview-icon{font-size:28px;position:relative;z-index:1}
+
+.modal-footer{
+  padding:20px 28px;border-top:1px solid var(--border);
+  display:flex;gap:12px;justify-content:flex-end;
+  position:sticky;bottom:0;background:var(--surface);
+}
+.btn-cancel{
+  padding:12px 24px;background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted);font-family:var(--sans);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;
+}
+.btn-save{
+  padding:12px 28px;background:var(--gold);border:none;color:#fff;
+  font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.3s;
+}
+.btn-save:hover{background:var(--gold-light)}
+
+/* ── TOAST ───────────────────────────── */
+#toast{
+  position:fixed;bottom:32px;right:32px;padding:14px 22px;
+  background:var(--ink);color:#fff;font-size:13px;letter-spacing:1px;
+  transform:translateY(80px);opacity:0;transition:all 0.4s;z-index:2000;
+  pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.success{border-left:3px solid var(--gold)}
+#toast.error{border-left:3px solid var(--danger)}
+
+/* ── DELETE CONFIRM ──────────────────── */
+.confirm-overlay{
+  position:fixed;inset:0;background:rgba(30,22,10,0.6);
+  z-index:1100;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--surface);padding:36px;max-width:380px;width:100%;text-align:center}
+.confirm-title{font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:12px}
+.confirm-body{font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.confirm-btns{display:flex;gap:12px;justify-content:center}
+.btn-confirm-delete{padding:12px 24px;background:var(--danger);border:none;color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.btn-confirm-cancel{padding:12px 24px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+
+@media(max-width:768px){
+  main{padding:24px 16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:1}
+  th:nth-child(3),td:nth-child(3),
+  th:nth-child(5),td:nth-child(5){display:none}
+  .search-box{margin-left:0;width:100%}
+}
+@media(max-width:480px){
+  header{padding:14px 16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-card{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN ─────────────────────────────────────── -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Maeven</div>
+    <div class="login-sub">Admin Dashboard</div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="admin@maeven.ng" autocomplete="email"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+    <button class="btn-gold" onclick="doLogin()">Sign In →</button>
+    <div id="login-error">Invalid email or password</div>
+  </div>
+</div>
+
+<!-- ── APP SHELL ──────────────────────────────────── -->
+<div id="app">
+  <header>
+    <div class="header-logo">Maeven</div>
+    <div class="header-right">
+      <span class="admin-badge" id="admin-email-label"></span>
+      <button class="btn-logout" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <h1 class="page-title">Products <span>Collection</span></h1>
+      <button class="btn-add" onclick="openModal()">+ Add Product</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Products</div>
+        <div class="stat-val" id="stat-total">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">In Stock</div>
+        <div class="stat-val gold" id="stat-instock">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Out of Stock</div>
+        <div class="stat-val" id="stat-outstock">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg. Price</div>
+        <div class="stat-val gold" id="stat-avg">—</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="table-controls">
+      <button class="tab-btn active" onclick="setFilter(this,'All')">All</button>
+      <button class="tab-btn" onclick="setFilter(this,'Rings')">Rings</button>
+      <button class="tab-btn" onclick="setFilter(this,'Necklaces')">Necklaces</button>
+      <button class="tab-btn" onclick="setFilter(this,'Earrings')">Earrings</button>
+      <button class="tab-btn" onclick="setFilter(this,'Bangles')">Bangles</button>
+      <input class="search-box" type="text" placeholder="Search products…" oninput="renderTable()" id="search-box"/>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Material</th>
+            <th>Price</th>
+            <th>Badge</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="product-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ── ADD / EDIT MODAL ───────────────────────────── -->
+<div class="modal-overlay" id="modal" onclick="outsideClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Add Product</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <div class="form-group full">
+          <label>Product Image</label>
+          <div class="img-preview" id="img-preview" onclick="document.getElementById('img-file').click()">
+            <div class="img-preview-icon">📷</div>
+            <div class="img-preview-label">Click to upload (JPG/PNG/WEBP, max 5MB)</div>
+          </div>
+          <input type="file" id="img-file" accept="image/*" style="display:none" onchange="previewImage(event)"/>
+        </div>
+
+        <div class="form-group full">
+          <label>Product Name *</label>
+          <input type="text" id="f-name" placeholder="e.g. The Soleil Ring"/>
+        </div>
+
+        <div class="form-group full">
+          <label>Material *</label>
+          <input type="text" id="f-material" placeholder="e.g. 18k Gold · Diamond"/>
+        </div>
+
+        <div class="form-group">
+          <label>Price (₦) *</label>
+          <input type="number" id="f-price" placeholder="485000" min="0"/>
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="f-category">
+            <option value="">Select category</option>
+            <option value="Rings">Rings</option>
+            <option value="Necklaces">Necklaces</option>
+            <option value="Earrings">Earrings</option>
+            <option value="Bangles">Bangles</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Badge (optional)</label>
+          <select id="f-badge">
+            <option value="">None</option>
+            <option value="New">New</option>
+            <option value="Bestseller">Bestseller</option>
+            <option value="Limited">Limited</option>
+            <option value="Sale">Sale</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Sort Order</label>
+          <input type="number" id="f-sort" placeholder="0" min="0"/>
+        </div>
+
+        <div class="form-group full" style="flex-direction:row;align-items:center;gap:12px;padding:12px 0">
+          <input type="checkbox" id="f-instock" style="width:18px;height:18px;accent-color:var(--gold)" checked/>
+          <label for="f-instock" style="font-size:13px;letter-spacing:1px;text-transform:none;cursor:pointer">In stock (visible to customers)</label>
+        </div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DELETE CONFIRM ─────────────────────────────── -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title">Delete Product?</div>
+    <div class="confirm-body" id="confirm-body">This cannot be undone.</div>
+    <div class="confirm-btns">
+      <button class="btn-confirm-cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="btn-confirm-delete" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ──────────────────────────────────────── -->
+<div id="toast"></div>
+
+<script>
+// ── Config ────────────────────────────────────────────
+const API = '/api'; // Same origin — served by Node
+
+// ── State ─────────────────────────────────────────────
+let token        = localStorage.getItem('maeven_token') || '';
+let products     = [];
+let activeFilter = 'All';
+let editingId    = null;
+let deleteId     = null;
+
+// ── Boot ──────────────────────────────────────────────
+(async function init() {
+  if (!token) return;
+  // Verify token still valid
+  try {
+    const r = await apiFetch('/auth/verify');
+    if (r.valid) showApp(r.email);
+    else token = '';
+  } catch { token = ''; }
+})();
+
+document.getElementById('login-password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+// ── Auth ──────────────────────────────────────────────
+async function doLogin() {
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!email || !password) return;
+  try {
+    const data = await apiFetch('/auth/login', 'POST', { email, password });
+    token = data.token;
+    localStorage.setItem('maeven_token', token);
+    document.getElementById('login-error').style.display = 'none';
+    showApp(email);
+  } catch {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+function logout() {
+  token = '';
+  localStorage.removeItem('maeven_token');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+function showApp(email) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('admin-email-label').textContent = email;
+  loadProducts();
+}
+
+// ── API helper ────────────────────────────────────────
+async function apiFetch(path, method='GET', body=null, isForm=false) {
+  const opts = {
+    method,
+    headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+  };
+  if (body && !isForm) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  } else if (body && isForm) {
+    opts.body = body; // FormData
+  }
+  const res = await fetch(API + path, opts);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: 'Request failed' }));
+    throw new Error(err.error || 'Request failed');
+  }
+  return res.json();
+}
+
+// ── Products ──────────────────────────────────────────
+async function loadProducts() {
+  try {
+    products = await apiFetch('/products');
+    updateStats();
+    renderTable();
+  } catch (err) {
+    toast('Failed to load products: ' + err.message, 'error');
+  }
+}
+
+function updateStats() {
+  const inStock  = products.filter(p => p.in_stock).length;
+  const outStock = products.length - inStock;
+  const avg      = products.length
+    ? Math.round(products.reduce((s,p) => s + p.price, 0) / products.length)
+    : 0;
+  document.getElementById('stat-total').textContent   = products.length;
+  document.getElementById('stat-instock').textContent = inStock;
+  document.getElementById('stat-outstock').textContent= outStock;
+  document.getElementById('stat-avg').textContent     = '₦' + avg.toLocaleString();
+}
+
+function setFilter(btn, filter) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = filter;
+  renderTable();
+}
+
+function renderTable() {
+  const q    = (document.getElementById('search-box').value || '').toLowerCase();
+  const tbody = document.getElementById('product-tbody');
+
+  const filtered = products.filter(p => {
+    const matchCat  = activeFilter === 'All' || p.category === activeFilter;
+    const matchQ    = !q || p.name.toLowerCase().includes(q) || p.material.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">No products found</div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p => `
+    <tr>
+      <td>
+        <div class="td-name">${p.name}</div>
+      </td>
+      <td>${p.category}</td>
+      <td><div class="td-material">${p.material}</div></td>
+      <td><div class="td-price">₦${Number(p.price).toLocaleString()}</div></td>
+      <td>${p.badge ? `<span class="badge">${p.badge}</span>` : '<span style="color:var(--muted);font-size:12px">—</span>'}</td>
+      <td>
+        <span class="stock-dot ${p.in_stock ? 'in' : 'out'}"></span>
+        ${p.in_stock ? 'In Stock' : 'Out of Stock'}
+      </td>
+      <td>
+        <div class="actions">
+          <button class="btn-edit" onclick="openEdit('${p.id}')">Edit</button>
+          <button class="btn-toggle" onclick="toggleStock('${p.id}', ${p.in_stock})">${p.in_stock ? 'Hide' : 'Show'}</button>
+          <button class="btn-delete" onclick="askDelete('${p.id}','${p.name.replace(/'/g,"\\'")}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ── Modal ─────────────────────────────────────────────
+function openModal(product=null) {
+  editingId = product ? product.id : null;
+  document.getElementById('modal-title').textContent = product ? 'Edit Product' : 'Add Product';
+  document.getElementById('f-name').value     = product?.name     || '';
+  document.getElementById('f-material').value = product?.material || '';
+  document.getElementById('f-price').value    = product?.price    || '';
+  document.getElementById('f-category').value = product?.category || '';
+  document.getElementById('f-badge').value    = product?.badge    || '';
+  document.getElementById('f-sort').value     = product?.sort_order ?? 0;
+  document.getElementById('f-instock').checked = product ? product.in_stock : true;
+  document.getElementById('img-file').value   = '';
+
+  // Reset image preview
+  const prev = document.getElementById('img-preview');
+  const existingImg = prev.querySelector('img');
+  if (existingImg) existingImg.remove();
+  prev.querySelector('.img-preview-icon').style.display    = 'block';
+  prev.querySelector('.img-preview-label').style.display   = 'block';
+
+  if (product?.image_url) {
+    const img = document.createElement('img');
+    img.src = product.image_url;
+    prev.appendChild(img);
+    prev.querySelector('.img-preview-icon').style.display  = 'none';
+    prev.querySelector('.img-preview-label').style.display = 'none';
+  }
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function openEdit(id) {
+  const p = products.find(x => x.id === id);
+  if (p) openModal(p);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  editingId = null;
+}
+
+function outsideClose(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+function previewImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const prev = document.getElementById('img-preview');
+  let img = prev.querySelector('img');
+  if (!img) { img = document.createElement('img'); prev.appendChild(img); }
+  img.src = URL.createObjectURL(file);
+  prev.querySelector('.img-preview-icon').style.display  = 'none';
+  prev.querySelector('.img-preview-label').style.display = 'none';
+}
+
+async function saveProduct() {
+  const name     = document.getElementById('f-name').value.trim();
+  const material = document.getElementById('f-material').value.trim();
+  const price    = document.getElementById('f-price').value;
+  const category = document.getElementById('f-category').value;
+  const badge    = document.getElementById('f-badge').value;
+  const sort     = document.getElementById('f-sort').value;
+  const instock  = document.getElementById('f-instock').checked;
+  const imgFile  = document.getElementById('img-file').files[0];
+
+  if (!name || !material || !price || !category) {
+    toast('Please fill in all required fields', 'error'); return;
+  }
+
+  const form = new FormData();
+  form.append('name', name);
+  form.append('material', material);
+  form.append('price', price);
+  form.append('category', category);
+  form.append('badge', badge);
+  form.append('sort_order', sort || 0);
+  form.append('in_stock', instock);
+  if (imgFile) form.append('image', imgFile);
+
+  try {
+    if (editingId) {
+      await apiFetch('/products/' + editingId, 'PUT', form, true);
+      toast('Product updated ✓', 'success');
+    } else {
+      await apiFetch('/products', 'POST', form, true);
+      toast('Product added ✓', 'success');
+    }
+    closeModal();
+    await loadProducts();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+// ── Stock toggle ──────────────────────────────────────
+async function toggleStock(id, current) {
+  const form = new FormData();
+  form.append('in_stock', !current);
+  try {
+    await apiFetch('/products/' + id, 'PUT', form, true);
+    toast(current ? 'Product hidden from storefront' : 'Product now visible', 'success');
+    await loadProducts();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+// ── Delete ────────────────────────────────────────────
+function askDelete(id, name) {
+  deleteId = id;
+  document.getElementById('confirm-body').textContent =
+    `"${name}" will be permanently removed. This cannot be undone.`;
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-overlay').classList.remove('open');
+  deleteId = null;
+}
+
+async function confirmDelete() {
+  if (!deleteId) return;
+  try {
+    await apiFetch('/products/' + deleteId, 'DELETE');
+    toast('Product deleted', 'success');
+    closeConfirm();
+    await loadProducts();
+  } catch (err) {
+    toast(err.message, 'error');
+    closeConfirm();
+  }
+}
+
+// ── Toast ─────────────────────────────────────────────
+let toastTimer;
+function toast(msg, type='success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = ''; }, 3200);
+}
+</script>
+</body>
+</html>

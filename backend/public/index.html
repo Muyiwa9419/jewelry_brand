@@ -1,0 +1,1915 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAEVEN — Fine Jewellery</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --gold: #b8892e;
+        --gold-light: #d4a84a;
+        --gold-pale: #f5e9c8;
+        --gold-faint: #fdf6e8;
+        --bg: #faf7f2;
+        --bg2: #f3ede2;
+        --bg3: #ebe3d6;
+        --surface: #fff;
+        --surface2: #f7f2ea;
+        --ink: #1e160a;
+        --text: #2a1f0e;
+        --muted: #7a6a52;
+        --border: rgba(184, 137, 46, 0.2);
+        --border-s: rgba(184, 137, 46, 0.4);
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: "Jost", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+      @media (pointer: fine) {
+        body {
+          cursor: none;
+        }
+      }
+      #cursor {
+        display: none;
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
+      #cursor-ring {
+        display: none;
+        position: fixed;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(184, 137, 46, 0.5);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: transform 0.18s ease-out;
+      }
+      @media (pointer: fine) {
+        #cursor,
+        #cursor-ring {
+          display: block;
+        }
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 60px;
+        background: rgba(250, 247, 242, 0.94);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-family: var(--serif);
+        font-size: 28px;
+        font-weight: 300;
+        letter-spacing: 6px;
+        color: var(--gold);
+        text-decoration: none;
+        text-transform: uppercase;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--sans);
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: var(--muted);
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: color 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-icon {
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        text-decoration: none;
+        font-family: var(--sans);
+      }
+      .nav-icon:hover {
+        color: var(--gold);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 1.5px;
+        background: var(--text);
+      }
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 65px;
+        z-index: 99;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 48px 32px;
+        gap: 0;
+        border-top: 1px solid var(--border);
+      }
+      .mobile-nav.open {
+        display: flex;
+      }
+      .mobile-nav a {
+        font-family: var(--serif);
+        font-size: 34px;
+        font-weight: 300;
+        color: var(--text);
+        text-decoration: none;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+        transition: color 0.3s;
+      }
+      .mobile-nav a:hover {
+        color: var(--gold);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+        overflow: hidden;
+        padding-top: 65px;
+      }
+      .hero-left {
+        padding: 80px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--bg);
+      }
+      .hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+        display: block;
+      }
+      .hero-title {
+        font-family: var(--serif);
+        font-size: clamp(52px, 5.5vw, 90px);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -1px;
+        color: var(--text);
+        margin-bottom: 28px;
+      }
+      .hero-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .hero-sub {
+        font-size: 16px;
+        color: var(--muted);
+        line-height: 1.9;
+        max-width: 380px;
+        margin-bottom: 52px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--gold);
+        padding: 18px 36px;
+        text-decoration: none;
+        transition:
+          background 0.3s,
+          gap 0.3s;
+        font-family: var(--sans);
+        border: none;
+        cursor: pointer;
+      }
+      .btn-primary:hover {
+        background: var(--gold-light);
+        gap: 24px;
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid var(--border-s);
+        padding: 18px 36px;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          border-color 0.3s,
+          gap 0.3s;
+        background: transparent;
+        font-family: var(--sans);
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold);
+        gap: 20px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .hero-right {
+        position: relative;
+        overflow: hidden;
+        background: var(--bg2);
+        min-height: 50vh;
+      }
+      .hero-img-frame {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-jewelry-visual {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .jewelry-svg {
+        width: clamp(260px, 50%, 420px);
+        height: auto;
+      }
+      .hero-overlay-text {
+        position: absolute;
+        bottom: 40px;
+        right: 40px;
+        font-family: var(--serif);
+        font-size: 120px;
+        font-weight: 300;
+        color: rgba(184, 137, 46, 0.07);
+        letter-spacing: -4px;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* MARQUEE */
+      .marquee-wrap {
+        background: var(--gold);
+        padding: 15px 0;
+        overflow: hidden;
+        display: flex;
+      }
+      .marquee-track {
+        display: flex;
+        animation: marquee 22s linear infinite;
+        white-space: nowrap;
+      }
+      .marquee-item {
+        font-family: var(--serif);
+        font-size: 16px;
+        font-style: italic;
+        color: #fff;
+        padding: 0 32px;
+        letter-spacing: 1px;
+      }
+      .marquee-sep {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 12px;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* SECTIONS */
+      .section {
+        padding: 100px 60px;
+        background: var(--bg);
+      }
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .section-label::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: var(--gold);
+        display: block;
+      }
+      .section-title {
+        font-family: var(--serif);
+        font-size: clamp(38px, 4vw, 60px);
+        font-weight: 300;
+        color: var(--text);
+        line-height: 1.1;
+        margin-bottom: 56px;
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+
+      /* SHOP */
+      .products-section {
+        background: var(--surface);
+      }
+      .shop-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .filters {
+        display: flex;
+        gap: 2px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        padding: 12px 22px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-family: var(--sans);
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .filter-btn.active,
+      .filter-btn:hover {
+        color: var(--gold);
+        background: var(--gold-faint);
+        border-color: var(--gold);
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      .product-card {
+        background: var(--bg);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .product-img {
+        padding-bottom: 120%;
+        position: relative;
+        background: var(--bg2);
+        overflow: hidden;
+      }
+      .product-visual {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.6s ease;
+      }
+      .product-card:hover .product-visual {
+        transform: scale(1.08);
+      }
+      .product-info {
+        padding: 20px 22px 28px;
+      }
+      .product-name {
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 300;
+        color: var(--text);
+        margin-bottom: 6px;
+        line-height: 1.2;
+      }
+      .product-material {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .product-price {
+        font-family: var(--serif);
+        font-size: 22px;
+        color: var(--gold);
+        font-weight: 300;
+      }
+      .product-actions {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 16px 22px;
+        background: linear-gradient(to top, var(--bg) 55%, transparent 100%);
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+      }
+      .product-card:hover .product-actions {
+        transform: translateY(0);
+      }
+      .add-btn {
+        width: 100%;
+        padding: 13px;
+        background: var(--gold);
+        border: none;
+        color: #fff;
+        font-family: var(--sans);
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .add-btn:hover {
+        background: var(--gold-light);
+      }
+      .wishlist-btn {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+        background: rgba(250, 247, 242, 0.88);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .product-card:hover .wishlist-btn {
+        opacity: 1;
+      }
+      .product-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--gold);
+        padding: 4px 10px;
+      }
+      .product-img-real {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Loading skeleton */
+      .skeleton {
+        animation: shimmer 1.5s infinite;
+      }
+      .skeleton-card {
+        background: var(--bg2);
+      }
+      .skeleton-img {
+        padding-bottom: 120%;
+        background: linear-gradient(
+          90deg,
+          var(--bg2) 25%,
+          var(--bg3) 50%,
+          var(--bg2) 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+      .skeleton-line {
+        height: 16px;
+        background: var(--bg3);
+        margin: 8px 22px;
+        border-radius: 2px;
+        animation: shimmer 1.5s infinite;
+      }
+      .skeleton-line.short {
+        width: 60%;
+        margin-bottom: 16px;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* STORY */
+      .story-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 70vh;
+      }
+      .story-visual {
+        background: var(--bg3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
+      }
+      .story-content {
+        background: var(--bg2);
+        padding: 90px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .story-quote {
+        font-family: var(--serif);
+        font-size: clamp(22px, 2.5vw, 34px);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--text);
+        line-height: 1.6;
+        margin-bottom: 32px;
+      }
+      .story-body {
+        font-size: 16px;
+        color: var(--muted);
+        line-height: 2;
+        margin-bottom: 36px;
+      }
+      .story-sig {
+        font-family: var(--serif);
+        font-size: 26px;
+        font-style: italic;
+        color: var(--gold);
+      }
+      .story-sig-title {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+
+      /* TESTIMONIALS */
+      .testimonials {
+        background: var(--bg);
+        padding: 100px 60px;
+      }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3px;
+      }
+      .testi-card {
+        background: var(--surface);
+        padding: 44px 36px;
+        border-top: 2px solid var(--gold);
+      }
+      .testi-stars {
+        color: var(--gold);
+        letter-spacing: 3px;
+        margin-bottom: 22px;
+        font-size: 15px;
+      }
+      .testi-text {
+        font-family: var(--serif);
+        font-size: 20px;
+        font-style: italic;
+        font-weight: 300;
+        color: var(--text);
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+      .testi-name {
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* NEWSLETTER */
+      .newsletter {
+        background: var(--bg3);
+        padding: 100px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .newsletter::before {
+        content: "MAEVEN";
+        position: absolute;
+        font-family: var(--serif);
+        font-size: 260px;
+        font-weight: 300;
+        color: rgba(184, 137, 46, 0.06);
+        letter-spacing: -8px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      .newsletter-title {
+        font-family: var(--serif);
+        font-size: clamp(38px, 4vw, 62px);
+        font-weight: 300;
+        color: var(--text);
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .newsletter-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .newsletter-sub {
+        font-size: 16px;
+        color: var(--muted);
+        margin-bottom: 48px;
+        position: relative;
+        max-width: 460px;
+        line-height: 1.7;
+      }
+      .newsletter-form {
+        display: flex;
+        max-width: 480px;
+        width: 100%;
+        position: relative;
+      }
+      .newsletter-input {
+        flex: 1;
+        padding: 18px 24px;
+        background: var(--surface);
+        border: 1px solid var(--border-s);
+        border-right: none;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+      .newsletter-input:focus {
+        border-color: var(--gold);
+      }
+      .newsletter-btn {
+        padding: 18px 30px;
+        background: var(--gold);
+        border: none;
+        color: #fff;
+        font-family: var(--sans);
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.3s;
+        white-space: nowrap;
+      }
+      .newsletter-btn:hover {
+        background: var(--gold-light);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--ink);
+        padding: 72px 60px 36px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 56px;
+      }
+      .footer-logo {
+        font-family: var(--serif);
+        font-size: 34px;
+        font-weight: 300;
+        letter-spacing: 6px;
+        color: var(--gold);
+        margin-bottom: 18px;
+      }
+      .footer-tagline {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.4);
+        line-height: 1.8;
+        max-width: 240px;
+      }
+      .footer-heading {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 22px;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .footer-links a {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links a:hover {
+        color: var(--gold-pale);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.28);
+        letter-spacing: 1px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        33% {
+          transform: translateY(-14px) rotate(1deg);
+        }
+        66% {
+          transform: translateY(-6px) rotate(-0.5deg);
+        }
+      }
+      @keyframes glowPulse {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 10px rgba(184, 137, 46, 0.2));
+        }
+        50% {
+          filter: drop-shadow(0 0 24px rgba(184, 137, 46, 0.45));
+        }
+      }
+      .hero-left > * {
+        animation: fadeUp 0.9s ease forwards;
+        opacity: 0;
+      }
+      .hero-left > *:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .hero-left > *:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .hero-left > *:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .hero-left > *:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .floating {
+        animation: float 8s ease-in-out infinite;
+      }
+      .glow {
+        animation: glowPulse 3s ease-in-out infinite;
+      }
+
+      /* CART */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(30, 22, 10, 0.55);
+        z-index: 200;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s;
+      }
+      .cart-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .cart-sidebar {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: min(420px, 100vw);
+        background: var(--surface);
+        padding: 36px 32px;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        overflow-y: auto;
+      }
+      .cart-overlay.open .cart-sidebar {
+        transform: translateX(0);
+      }
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .cart-title {
+        font-family: var(--serif);
+        font-size: 30px;
+        font-weight: 300;
+        color: var(--text);
+      }
+      .cart-close {
+        width: 36px;
+        height: 36px;
+        background: var(--bg2);
+        border: none;
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cart-item {
+        display: flex;
+        gap: 16px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .cart-item-img {
+        width: 64px;
+        height: 64px;
+        background: var(--bg2);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .cart-item-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cart-item-name {
+        font-family: var(--serif);
+        font-size: 18px;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .cart-item-material {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .cart-item-price {
+        font-family: var(--serif);
+        font-size: 20px;
+        color: var(--gold);
+      }
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+        border-top: 1px solid var(--border);
+        margin-top: 8px;
+      }
+      .cart-total-label {
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .cart-total-val {
+        font-family: var(--serif);
+        font-size: 28px;
+        color: var(--gold);
+      }
+      .cart-empty {
+        text-align: center;
+        padding: 56px 0;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: 22px;
+        font-style: italic;
+      }
+      .cart-checkout-btn {
+        width: 100%;
+        padding: 17px;
+        background: #25d366;
+        border: none;
+        color: #fff;
+        font-family: var(--sans);
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        cursor: pointer;
+        margin-top: 14px;
+        transition: background 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .cart-checkout-btn:hover {
+        background: #1ebe5a;
+      }
+
+      /* MOBILE */
+      @media (max-width: 900px) {
+        nav {
+          padding: 18px 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 65px;
+          min-height: auto;
+        }
+        .hero-left {
+          padding: 48px 24px 44px;
+        }
+        .hero-sub {
+          font-size: 15px;
+          max-width: 100%;
+        }
+        .hero-right {
+          min-height: 55vw;
+        }
+        .jewelry-svg {
+          width: clamp(200px, 60vw, 340px);
+        }
+        .hero-overlay-text {
+          font-size: 80px;
+          bottom: 16px;
+          right: 16px;
+        }
+        .section {
+          padding: 64px 24px;
+        }
+        .shop-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .filters {
+          width: 100%;
+          overflow-x: auto;
+          flex-wrap: nowrap;
+          padding-bottom: 4px;
+        }
+        .filter-btn {
+          white-space: nowrap;
+        }
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .story-section {
+          grid-template-columns: 1fr;
+        }
+        .story-visual {
+          min-height: 280px;
+          padding: 48px 24px;
+        }
+        .story-content {
+          padding: 48px 24px;
+        }
+        .testimonials {
+          padding: 64px 24px;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .newsletter {
+          padding: 64px 24px;
+        }
+        .newsletter-form {
+          flex-direction: column;
+        }
+        .newsletter-input {
+          border-right: 1px solid var(--border-s);
+          border-bottom: none;
+        }
+        footer {
+          padding: 56px 24px 32px;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 36px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 540px) {
+        .hero-title {
+          font-size: clamp(40px, 10vw, 58px);
+        }
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-btns {
+          flex-direction: column;
+        }
+        .btn-primary,
+        .btn-ghost {
+          width: 100%;
+          justify-content: center;
+        }
+        .footer-top {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">Maeven</a>
+      <ul class="nav-links">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a
+          href="#"
+          class="nav-icon"
+          id="cart-nav-btn"
+          onclick="toggleCart(event)"
+          >Cart (0)</a
+        >
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#shop" onclick="toggleMobileNav()">Shop</a>
+      <a href="#story" onclick="toggleMobileNav()">Our Story</a>
+      <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+      <a
+        href="#"
+        onclick="toggleMobileNav();toggleCart(event);"
+        style="color: var(--gold)"
+        >Cart</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">New Collection 2025</div>
+        <h1 class="hero-title">Jewels that<br />tell your <em>story</em></h1>
+        <p class="hero-sub">
+          Handcrafted fine jewellery for those who carry their history with
+          grace. Each piece forged from rare materials, designed to endure
+          generations.
+        </p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn-primary">Shop Collection →</a>
+          <a href="#story" class="btn-ghost">Our Craft</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-frame">
+          <div class="hero-jewelry-visual">
+            <svg
+              class="jewelry-svg floating glow"
+              viewBox="0 0 420 420"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="gG" cx="50%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#f5e9c8" />
+                  <stop offset="40%" stop-color="#c9a84c" />
+                  <stop offset="100%" stop-color="#7a5a1a" />
+                </radialGradient>
+                <radialGradient id="gG2" cx="50%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#e8f4fd" />
+                  <stop offset="50%" stop-color="#a8d4f0" />
+                  <stop offset="100%" stop-color="#3a7ca8" />
+                </radialGradient>
+                <radialGradient id="pG" cx="38%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#fff" />
+                  <stop offset="60%" stop-color="#e8e0d0" />
+                  <stop offset="100%" stop-color="#b8a898" />
+                </radialGradient>
+                <radialGradient id="rG" cx="50%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f5e9c8" />
+                  <stop offset="50%" stop-color="#c9a84c" />
+                  <stop offset="100%" stop-color="#6a4a0a" />
+                </radialGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                d="M 100 150 Q 210 60 320 150"
+                stroke="#c9a84c"
+                stroke-width="1.5"
+                fill="none"
+                opacity="0.7"
+              />
+              <circle cx="118" cy="130" r="2.5" fill="#c9a84c" opacity="0.8" />
+              <circle cx="145" cy="108" r="2.5" fill="#c9a84c" opacity="0.8" />
+              <circle cx="177" cy="90" r="2.5" fill="#c9a84c" opacity="0.8" />
+              <circle cx="210" cy="84" r="3" fill="#c9a84c" />
+              <circle cx="243" cy="90" r="2.5" fill="#c9a84c" opacity="0.8" />
+              <circle cx="274" cy="108" r="2.5" fill="#c9a84c" opacity="0.8" />
+              <circle cx="300" cy="130" r="2.5" fill="#c9a84c" opacity="0.8" />
+              <path
+                d="M 100 150 Q 85 190 88 230"
+                stroke="#c9a84c"
+                stroke-width="1.5"
+                fill="none"
+                opacity="0.6"
+              />
+              <path
+                d="M 320 150 Q 335 190 332 230"
+                stroke="#c9a84c"
+                stroke-width="1.5"
+                fill="none"
+                opacity="0.6"
+              />
+              <circle
+                cx="88"
+                cy="238"
+                r="12"
+                fill="url(#pG)"
+                filter="url(#glow)"
+              />
+              <ellipse
+                cx="84"
+                cy="234"
+                rx="3"
+                ry="2"
+                fill="rgba(255,255,255,0.6)"
+              />
+              <circle
+                cx="332"
+                cy="238"
+                r="12"
+                fill="url(#pG)"
+                filter="url(#glow)"
+              />
+              <ellipse
+                cx="328"
+                cy="234"
+                rx="3"
+                ry="2"
+                fill="rgba(255,255,255,0.6)"
+              />
+              <line
+                x1="210"
+                y1="84"
+                x2="210"
+                y2="148"
+                stroke="#c9a84c"
+                stroke-width="1.5"
+                opacity="0.8"
+              />
+              <circle cx="210" cy="116" r="3" fill="#c9a84c" />
+              <polygon
+                points="210,148 228,158 236,178 228,198 210,208 192,198 184,178 192,158"
+                fill="none"
+                stroke="url(#rG)"
+                stroke-width="2.5"
+                filter="url(#glow)"
+              />
+              <polygon
+                points="210,160 228,178 210,196 192,178"
+                fill="url(#gG)"
+                filter="url(#glow)"
+              />
+              <circle
+                cx="210"
+                cy="146"
+                r="5"
+                fill="url(#gG2)"
+                filter="url(#glow)"
+              />
+              <circle cx="235" cy="155" r="4" fill="url(#gG)" opacity="0.9" />
+              <circle cx="185" cy="155" r="4" fill="url(#gG)" opacity="0.9" />
+              <path
+                d="M 192 198 Q 180 225 176 260"
+                stroke="#c9a84c"
+                stroke-width="1"
+                fill="none"
+                opacity="0.5"
+              />
+              <circle cx="176" cy="268" r="7" fill="url(#pG)" opacity="0.9" />
+              <line
+                x1="210"
+                y1="208"
+                x2="210"
+                y2="268"
+                stroke="#c9a84c"
+                stroke-width="1"
+                opacity="0.5"
+              />
+              <polygon
+                points="210,268 218,280 210,292 202,280"
+                fill="url(#gG)"
+                opacity="0.9"
+                filter="url(#glow)"
+              />
+              <path
+                d="M 228 198 Q 240 225 244 260"
+                stroke="#c9a84c"
+                stroke-width="1"
+                fill="none"
+                opacity="0.5"
+              />
+              <circle cx="244" cy="268" r="7" fill="url(#pG)" opacity="0.9" />
+            </svg>
+          </div>
+        </div>
+        <div class="hero-overlay-text">M</div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="marquee-item">Fine Jewellery</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Handcrafted with Love</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">18k Gold</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Ethically Sourced</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Timeless Design</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Free Engraving</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Bespoke Orders Welcome</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Fine Jewellery</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Handcrafted with Love</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">18k Gold</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Ethically Sourced</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Timeless Design</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Free Engraving</span
+        ><span class="marquee-sep">◆</span>
+        <span class="marquee-item">Bespoke Orders Welcome</span
+        ><span class="marquee-sep">◆</span>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <section class="section products-section" id="shop">
+      <div class="shop-header">
+        <div>
+          <div class="section-label">Shop All</div>
+          <h2 class="section-title" style="margin-bottom: 0">
+            Our finest <em>pieces</em>
+          </h2>
+        </div>
+        <div class="filters">
+          <button
+            class="filter-btn active"
+            onclick="filterProducts(this,'All')"
+          >
+            All
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Rings')">
+            Rings
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Necklaces')">
+            Necklaces
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Earrings')">
+            Earrings
+          </button>
+          <button class="filter-btn" onclick="filterProducts(this,'Bangles')">
+            Bangles
+          </button>
+        </div>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Skeleton loaders shown while fetching -->
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section" id="story">
+      <div class="story-visual">
+        <svg
+          viewBox="0 0 400 500"
+          width="300"
+          height="380"
+          fill="none"
+          class="floating"
+        >
+          <defs>
+            <radialGradient id="sg1" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#f5e9c8" />
+              <stop offset="100%" stop-color="#7a5a1a" />
+            </radialGradient>
+          </defs>
+          <circle
+            cx="200"
+            cy="200"
+            r="140"
+            fill="rgba(184,137,46,0.06)"
+            stroke="rgba(184,137,46,0.12)"
+            stroke-width="1"
+          />
+          <ellipse
+            cx="200"
+            cy="220"
+            rx="70"
+            ry="20"
+            fill="none"
+            stroke="url(#sg1)"
+            stroke-width="18"
+          />
+          <polygon
+            points="200,100 232,148 200,196 168,148"
+            fill="url(#sg1)"
+            filter="url(#glow)"
+          />
+          <polygon
+            points="200,100 218,126 200,136 182,126"
+            fill="rgba(255,255,255,0.25)"
+          />
+          <line
+            x1="158"
+            y1="136"
+            x2="170"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+          <line
+            x1="158"
+            y1="160"
+            x2="170"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+          <line
+            x1="242"
+            y1="136"
+            x2="230"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+          <line
+            x1="242"
+            y1="160"
+            x2="230"
+            y2="148"
+            stroke="#c9a84c"
+            stroke-width="3"
+          />
+        </svg>
+      </div>
+      <div class="story-content">
+        <div class="section-label" style="margin-bottom: 24px">Our Story</div>
+        <p class="story-quote">
+          "Every jewel carries a whisper of the earth it was born from."
+        </p>
+        <p class="story-body">
+          Founded in the heart of Lagos, MAEVEN was born from a belief that fine
+          jewellery should be more than adornment — it should be a passage of
+          time, a keeper of memory, a quiet declaration of self.<br /><br />Our
+          master craftspeople spend weeks on each piece, working with ethically
+          sourced gold and hand-selected gemstones to create jewellery that will
+          outlast trends and transcend generations.
+        </p>
+        <div class="story-sig">Adaeze Maeven</div>
+        <div class="story-sig-title">Founder & Creative Director</div>
+        <div style="margin-top: 36px">
+          <a href="#shop" class="btn-ghost">Explore the Collection →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="section-label" style="margin-bottom: 20px">What They Say</div>
+      <h2 class="section-title">Words from our <em>collectors</em></h2>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "The Lumière Pendant arrived like a dream. The craftsmanship is
+            extraordinary — you can feel the weight of quality in your hands."
+          </p>
+          <div class="testi-name">Chidinma A. — Lagos</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "I wore the Eternity Band at my wedding. Every guest asked about it.
+            Three years later, it still catches the light perfectly."
+          </p>
+          <div class="testi-name">Folake B. — Abuja</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "MAEVEN understands that jewellery is personal. The bespoke service
+            was exceptional and the piece they created is heirloom-worthy."
+          </p>
+          <div class="testi-name">Ngozi O. — Port Harcourt</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div
+        class="section-label"
+        style="margin-bottom: 16px; justify-content: center"
+      >
+        Stay Connected
+      </div>
+      <h2 class="newsletter-title">Be the first to <em>discover</em></h2>
+      <p class="newsletter-sub">
+        New collections, exclusive offers, and stories from the atelier —
+        delivered to your inbox.
+      </p>
+      <div class="newsletter-form">
+        <input
+          type="email"
+          class="newsletter-input"
+          placeholder="Your email address"
+        />
+        <button class="newsletter-btn">Subscribe</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Maeven</div>
+          <p class="footer-tagline">
+            Fine jewellery handcrafted for those who carry their history with
+            grace. Lagos, Nigeria.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Shop</div>
+          <ul class="footer-links">
+            <li><a href="#shop">All Jewellery</a></li>
+            <li><a href="#shop">Rings</a></li>
+            <li><a href="#shop">Necklaces</a></li>
+            <li><a href="#shop">Earrings</a></li>
+            <li><a href="#shop">Bangles</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Information</div>
+          <ul class="footer-links">
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#">Bespoke Orders</a></li>
+            <li><a href="#">Care Guide</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="#">hello@maeven.ng</a></li>
+            <li><a href="#">+234 801 234 5678</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Book Appointment</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Maeven Fine Jewellery. All rights reserved.</span>
+        <span>Crafted in Lagos, Nigeria</span>
+      </div>
+    </footer>
+
+    <!-- CART -->
+    <div
+      class="cart-overlay"
+      id="cart-overlay"
+      onclick="closeCartOutside(event)"
+    >
+      <div class="cart-sidebar">
+        <div class="cart-header">
+          <div class="cart-title">Your Cart</div>
+          <button class="cart-close" onclick="toggleCart(event)">×</button>
+        </div>
+        <div id="cart-items">
+          <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div id="cart-footer" style="display: none">
+          <div class="cart-total">
+            <span class="cart-total-label">Total</span>
+            <span class="cart-total-val" id="cart-total-val">₦0</span>
+          </div>
+          <div style="margin: 16px 0 0">
+            <label
+              style="
+                font-size: 10px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: var(--muted);
+                display: block;
+                margin-bottom: 8px;
+              "
+              >Your Name (optional)</label
+            >
+            <input
+              id="customer-name"
+              type="text"
+              placeholder="e.g. Amaka Obi"
+              style="
+                width: 100%;
+                padding: 12px 14px;
+                background: var(--bg2);
+                border: 1px solid var(--border-s);
+                color: var(--text);
+                font-family: var(--sans);
+                font-size: 13px;
+                outline: none;
+              "
+            />
+          </div>
+          <button class="cart-checkout-btn" onclick="sendWhatsApp()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            Order via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const VENDOR_WHATSAPP = "2348012345678"; // ← Replace with real number
+      const API_URL = "/api";
+
+      // Cursor
+      const cur = document.getElementById("cursor");
+      const ring = document.getElementById("cursor-ring");
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.addEventListener("mousemove", (e) => {
+          cur.style.left = e.clientX + "px";
+          cur.style.top = e.clientY + "px";
+          setTimeout(() => {
+            ring.style.left = e.clientX + "px";
+            ring.style.top = e.clientY + "px";
+          }, 50);
+        });
+      }
+
+      // Mobile nav
+      function toggleMobileNav() {
+        document.getElementById("mobile-nav").classList.toggle("open");
+      }
+
+      // ── Fetch products from API ──────────────────────────
+      let allProducts = [];
+      let activeFilter = "All";
+
+      async function loadProducts() {
+        try {
+          const res = await fetch(API_URL + "/products?in_stock=true");
+          allProducts = await res.json();
+          renderProducts();
+        } catch (err) {
+          document.getElementById("products-grid").innerHTML =
+            '<p style="padding:40px;color:var(--muted);grid-column:1/-1;text-align:center">Unable to load products. Please refresh.</p>';
+        }
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        const filtered =
+          activeFilter === "All"
+            ? allProducts
+            : allProducts.filter((p) => p.category === activeFilter);
+
+        if (!filtered.length) {
+          grid.innerHTML =
+            '<p style="padding:60px;color:var(--muted);grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:20px;font-style:italic">No pieces in this category yet.</p>';
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        <div class="product-visual">
+          ${
+            p.image_url
+              ? `<img class="product-img-real" src="${p.image_url}" alt="${p.name}" loading="lazy"/>`
+              : defaultJewelSVG(p.category)
+          }
+        </div>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ""}
+        <div class="wishlist-btn" onclick="toggleWishlist(this)">♡</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-material">${p.material}</div>
+        <div class="product-price">₦${Number(p.price).toLocaleString()}</div>
+      </div>
+      <div class="product-actions">
+        <button class="add-btn" onclick="addToCart('${p.id}','${p.name.replace(/'/g, "\\'")}','₦${Number(p.price).toLocaleString()}','${p.material.replace(/'/g, "\\'")}','${p.image_url || ""}')">Add to Cart</button>
+      </div>
+    </div>
+  `,
+          )
+          .join("");
+
+        // Scroll reveal
+        document.querySelectorAll(".product-card").forEach((el, i) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(24px)";
+          el.style.transition = `opacity 0.6s ease ${i * 0.07}s, transform 0.6s ease ${i * 0.07}s`;
+          observer.observe(el);
+        });
+      }
+
+      function defaultJewelSVG(cat) {
+        const svgs = {
+          Rings: `<svg viewBox="0 0 200 200" width="130" height="130" fill="none"><defs><radialGradient id="dg" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#f5e9c8"/><stop offset="100%" stop-color="#7a5a1a"/></radialGradient></defs><ellipse cx="100" cy="145" rx="50" ry="13" fill="none" stroke="url(#dg)" stroke-width="16"/><polygon points="100,60 118,88 100,116 82,88" fill="url(#dg)"/></svg>`,
+          Necklaces: `<svg viewBox="0 0 200 200" width="130" height="130" fill="none"><defs><radialGradient id="dg2" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#e8f4fd"/><stop offset="100%" stop-color="#3a7ca8"/></radialGradient></defs><path d="M 50 60 Q 100 30 150 60" stroke="#c9a84c" stroke-width="1.5" fill="none"/><line x1="100" y1="30" x2="100" y2="88" stroke="#c9a84c" stroke-width="1.5"/><polygon points="100,88 120,114 100,140 80,114" fill="url(#dg2)"/></svg>`,
+          Earrings: `<svg viewBox="0 0 200 200" width="130" height="130" fill="none"><defs><radialGradient id="dg3" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#f5e9c8"/><stop offset="100%" stop-color="#7a5a1a"/></radialGradient></defs><g transform="translate(50,30)"><circle cx="0" cy="0" r="5" fill="#c9a84c"/><line x1="0" y1="5" x2="0" y2="22" stroke="#c9a84c" stroke-width="1.5"/><circle cx="0" cy="28" r="15" fill="none" stroke="url(#dg3)" stroke-width="4"/><circle cx="0" cy="68" r="7" fill="url(#dg3)"/></g><g transform="translate(130,30)"><circle cx="0" cy="0" r="5" fill="#c9a84c"/><line x1="0" y1="5" x2="0" y2="22" stroke="#c9a84c" stroke-width="1.5"/><circle cx="0" cy="28" r="15" fill="none" stroke="url(#dg3)" stroke-width="4"/><circle cx="0" cy="68" r="7" fill="url(#dg3)"/></g></svg>`,
+          Bangles: `<svg viewBox="0 0 200 200" width="130" height="130" fill="none"><defs><radialGradient id="dg4" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#f5e9c8"/><stop offset="100%" stop-color="#7a5a1a"/></radialGradient></defs><ellipse cx="100" cy="100" rx="58" ry="17" fill="none" stroke="url(#dg4)" stroke-width="7"/><circle cx="57" cy="88" r="6" fill="#a8d4f0"/><circle cx="143" cy="88" r="6" fill="#c9a84c"/></svg>`,
+        };
+        return svgs[cat] || svgs["Rings"];
+      }
+
+      function filterProducts(btn, filter) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = filter;
+        renderProducts();
+      }
+
+      // ── Cart ─────────────────────────────────────────────
+      let cart = [],
+        cartCount = 0;
+
+      function toggleCart(e) {
+        e && e.preventDefault();
+        document.getElementById("cart-overlay").classList.toggle("open");
+      }
+      function closeCartOutside(e) {
+        if (e.target === document.getElementById("cart-overlay"))
+          document.getElementById("cart-overlay").classList.remove("open");
+      }
+
+      function addToCart(id, name, price, material, imageUrl) {
+        cart.push({ id, name, price, material, imageUrl });
+        cartCount++;
+        document.getElementById("cart-nav-btn").textContent =
+          `Cart (${cartCount})`;
+        renderCart();
+        document.getElementById("cart-overlay").classList.add("open");
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cart-items");
+        const footer = document.getElementById("cart-footer");
+        if (!cart.length) {
+          container.innerHTML =
+            '<div class="cart-empty">Your cart is empty</div>';
+          footer.style.display = "none";
+          return;
+        }
+        footer.style.display = "block";
+        container.innerHTML = cart
+          .map(
+            (item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-img">
+        ${
+          item.imageUrl
+            ? `<img src="${item.imageUrl}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover"/>`
+            : `<svg width="36" height="36" viewBox="0 0 40 40" fill="none"><polygon points="20,8 30,20 20,32 10,20" fill="#b8892e" opacity="0.8"/></svg>`
+        }
+      </div>
+      <div style="flex:1">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-material">${item.material}</div>
+        <div class="cart-item-price">${item.price}</div>
+      </div>
+      <button onclick="removeFromCart(${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;align-self:flex-start;line-height:1">×</button>
+    </div>
+  `,
+          )
+          .join("");
+        document.getElementById("cart-total-val").textContent =
+          "₦" +
+          cart
+            .reduce(
+              (s, item) => s + parseInt(item.price.replace(/[₦,]/g, "")),
+              0,
+            )
+            .toLocaleString();
+      }
+
+      function removeFromCart(i) {
+        cart.splice(i, 1);
+        cartCount--;
+        document.getElementById("cart-nav-btn").textContent =
+          `Cart (${cartCount})`;
+        renderCart();
+      }
+
+      function sendWhatsApp() {
+        if (!cart.length) return;
+        const name =
+          document.getElementById("customer-name").value.trim() || "A customer";
+        const total = cart.reduce(
+          (s, item) => s + parseInt(item.price.replace(/[₦,]/g, "")),
+          0,
+        );
+        const date = new Date().toLocaleDateString("en-NG", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+        const lines = cart
+          .map((item, i) => `  ${i + 1}. ${item.name} — ${item.price}`)
+          .join("\n");
+        const msg = `🌟 *New Order — MAEVEN Fine Jewellery*\n\n👤 *Customer:* ${name}\n📅 *Date:* ${date}\n\n🛒 *Order Summary:*\n${lines}\n\n💰 *Total: ₦${total.toLocaleString()}*\n\n---\n_Sent via maeven.ng_`;
+        window.open(
+          `https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent(msg)}`,
+          "_blank",
+        );
+      }
+
+      function toggleWishlist(btn) {
+        btn.textContent = btn.textContent === "♡" ? "♥" : "♡";
+        btn.style.color = btn.textContent === "♥" ? "var(--gold)" : "";
+      }
+
+      // Scroll reveal observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+
+      document.querySelectorAll(".testi-card").forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(24px)";
+        el.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+        observer.observe(el);
+      });
+
+      // Boot
+      loadProducts();
+    </script>
+  </body>
+</html>
